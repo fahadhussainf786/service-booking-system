@@ -1,0 +1,1 @@
+{"dependencies":{"react":"^18.3.1","react-dom":"^18.3.1"},"description":"Service Booking System client — React + Vite","devDependencies":{"@vitejs/plugin-react":"^4.3.4","vite":"^6.0.3"},"name":"service-booking-client","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"version":"0.1.0"}
