@@ -161,3 +161,16 @@ is also now live on GitHub — yesterday's 3 commits pushed it.
 
 Day 9 question: your 10:00 haircut is booked, and at 10:30 you try
 to cancel it. Should the server allow it, and why? One sentence.
+
+## Day 10 note (2026-12-30)
+
+There is now a sample menu: Haircut, Tutoring Session, and Free
+Consultation in `server/src/data/demoServices.js`. Like a menu in a
+shop window, it shows what can be booked, but nothing is saved to
+the database yet. Every sample must pass the same service check as a
+real service (name, price 0 or more, duration more than 0), and no
+name repeats. Tests: `server/test/demoServices.test.js` (25 total
+passing).
+
+Day 10 question: why must the sample menu follow the same rules as
+real services? One sentence.

@@ -50,6 +50,11 @@ the whole project in simple words.
     already-cancelled booking gets a clear `400`
     (`server/src/utils/canCancel.js`,
     tested by `node --test server/test/canCancel.test.js`)
+13. Demo services — a small sample menu (Haircut, Tutoring Session,
+    Free Consultation) in `server/src/data/demoServices.js`; every
+    sample passes the normal service check, tested by
+    `node --test server/test/demoServices.test.js`. Not saved to the
+    database yet — a seed step can save them later.
 
 ## Not built yet
 
@@ -57,7 +62,7 @@ the whole project in simple words.
 - Stripe test-mode payment (test mode only when added — no real charges)
 - Reminders
 - Admin dashboard
-- Demo seed data
+- Saving the demo services to the database (seed step)
 
 Known limit: the overlap check stops normal double-booking. Two requests
 for the exact same slot in the exact same instant could both pass the
