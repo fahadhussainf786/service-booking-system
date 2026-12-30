@@ -6,6 +6,7 @@ const { makeSlots, markBooked } = require("../utils/slots");
 const { validateBooking } = require("../utils/validateBooking"); // Check booking input first.
 const { validateAvailability } = require("../utils/validateAvailability"); // Same for free slots.
 const { canCancel } = require("../utils/canCancel"); // Future bookings only.
+const { canReschedule } = require("../utils/canReschedule"); // Same for moving.
 
 const router = express.Router();
 
@@ -91,10 +92,18 @@ router.patch("/:id/cancel", auth, async (req, res) => {
   res.json(booking);
 });
 
-// Reschedule my booking — same no-double-booking check, excluding itself.
+// Reschedule my booking — only if still booked and in the future,
+// with the same no-double-booking check, excluding itself.
 router.patch("/:id/reschedule", auth, async (req, res) => {
-  const booking = await Booking.findOne({ _id: req.params.id, customer: req.user.id, status: "booked" });
-  if (!booking) return res.status(404).json({ error: "Booked booking not found" });
+  // Find MY booking first; a bad id shape just means "not found".
+  const booking = await Booking.findOne({
+    _id: req.params.id,
+    customer: req.user.id,
+  }).catch(() => null);
+  if (!booking) return res.status(404).json({ error: "Booking not found" });
+  // Reject already-cancelled or already-started bookings with a clear 400.
+  const moveError = canReschedule(booking);
+  if (moveError) return res.status(400).json({ error: moveError });
   const service = await Service.findById(booking.service);
   // Same input check: the new time must be valid and in the future.
   const inputError = validateBooking({

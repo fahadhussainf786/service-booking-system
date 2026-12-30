@@ -174,3 +174,16 @@ passing).
 
 Day 10 question: why must the sample menu follow the same rules as
 real services? One sentence.
+
+## Day 11 note (2026-12-30)
+
+Moving a booking now checks the diary first, like cancelling did on
+Day 9: only a booking that is still `booked` AND in the future can
+be rescheduled. Yesterday's haircut cannot be moved to tomorrow, and
+a cancelled booking cannot be moved at all — both get a clear `400`.
+The new time still must pass the future-time check and the
+no-double-booking check. File: `server/src/utils/canReschedule.js`,
+tests: `server/test/canReschedule.test.js` (28 total passing).
+
+Day 11 question: your haircut was yesterday. Can you reschedule it
+to tomorrow, and why? One sentence.

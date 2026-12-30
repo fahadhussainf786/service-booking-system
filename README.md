@@ -55,6 +55,11 @@ the whole project in simple words.
     sample passes the normal service check, tested by
     `node --test server/test/demoServices.test.js`. Not saved to the
     database yet — a seed step can save them later.
+14. Reschedule check — moving a booking now only works for a booking
+    that is still `booked` and in the future; an already-started or
+    already-cancelled booking gets a clear `400`
+    (`server/src/utils/canReschedule.js`,
+    tested by `node --test server/test/canReschedule.test.js`)
 
 ## Not built yet
 
