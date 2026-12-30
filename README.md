@@ -9,10 +9,8 @@ the whole project in simple words.
 
 - **Stack:** React (Vite) + Node.js / Express + MongoDB (Mongoose) + JWT auth
 - **Size:** about 299 lines of our own JS/JSX — kept small on purpose
-- **Status:** backend API and a simple service-list page are built locally.
-  Not yet pushed to GitHub: GitHub access works, but creating a new repo
-  from Muse is blocked, so the empty `service-booking-system` repo still
-  needs to be created first, then the code is pushed in small commits.
+- **Status:** backend API and a simple service-list page are built and
+  pushed to GitHub (github.com/fahadhussainf786/service-booking-system).
 
 ## What works now
 
@@ -47,6 +45,11 @@ the whole project in simple words.
     now gets a clear `400` before any database lookup
     (`server/src/utils/validateAvailability.js`,
     tested by `node --test server/test/validateAvailability.test.js`)
+12. Cancel check — cancelling now only works for a booking that is
+    still `booked` and in the future; an already-started or
+    already-cancelled booking gets a clear `400`
+    (`server/src/utils/canCancel.js`,
+    tested by `node --test server/test/canCancel.test.js`)
 
 ## Not built yet
 

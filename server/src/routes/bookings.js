@@ -5,6 +5,7 @@ const auth = require("../middleware/auth");
 const { makeSlots, markBooked } = require("../utils/slots");
 const { validateBooking } = require("../utils/validateBooking"); // Check booking input first.
 const { validateAvailability } = require("../utils/validateAvailability"); // Same for free slots.
+const { canCancel } = require("../utils/canCancel"); // Future bookings only.
 
 const router = express.Router();
 
@@ -74,14 +75,19 @@ router.get("/mine", auth, async (req, res) => {
   );
 });
 
-// Cancel my booking.
+// Cancel my booking — only if it is still booked and in the future.
 router.patch("/:id/cancel", auth, async (req, res) => {
-  const booking = await Booking.findOneAndUpdate(
-    { _id: req.params.id, customer: req.user.id, status: "booked" },
-    { status: "cancelled" },
-    { new: true }
-  );
-  if (!booking) return res.status(404).json({ error: "Booked booking not found" });
+  // Find MY booking first; a bad id shape just means "not found".
+  const booking = await Booking.findOne({
+    _id: req.params.id,
+    customer: req.user.id,
+  }).catch(() => null);
+  if (!booking) return res.status(404).json({ error: "Booking not found" });
+  // Reject already-cancelled or already-started bookings with a clear 400.
+  const cancelError = canCancel(booking);
+  if (cancelError) return res.status(400).json({ error: cancelError });
+  booking.status = "cancelled"; // Cross the diary line out.
+  await booking.save(); // Save the change.
   res.json(booking);
 });
 

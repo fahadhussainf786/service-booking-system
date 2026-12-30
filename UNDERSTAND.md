@@ -149,3 +149,15 @@ dates, so the check compares the date back). File:
 Day 8 question: a customer asks for free slots on 2026-02-31.
 Should the server show 3 March slots or reject it, and why?
 One sentence.
+
+## Day 9 note (2026-12-29)
+
+Cancelling now checks the diary first: only a booking that is still
+`booked` AND in the future can be cancelled. A haircut that already
+started, or one already cancelled, gets a clear `400` instead of
+being silently changed. File: `server/src/utils/canCancel.js`,
+tests: `server/test/canCancel.test.js` (22 total passing). The repo
+is also now live on GitHub — yesterday's 3 commits pushed it.
+
+Day 9 question: your 10:00 haircut is booked, and at 10:30 you try
+to cancel it. Should the server allow it, and why? One sentence.
